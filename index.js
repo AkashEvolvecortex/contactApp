@@ -1,12 +1,26 @@
 const express = require("express");
 const app = express();
+const mongoose = require("mongoose");
 // middleware
 app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static("public"));
 
+// database connection
+mongoose.connect("mongodb://127.0.0.1:27017/test")
+  .then(() => {
+    console.log("MongoDB Connected");
+  })
+  .catch((err) => {
+    console.error("MongoDB Connection Error:", err);
+  });
+
+  const Contact = require("./models/contacts.models")
 // routes
-app.get("/", (req, res) => {
+app.get("/", async (req, res) => {
+   const contact = await Contact.find()
+   console.log(contact);
+   res.send(contact);
   res.render("home");
 });
 app.get("/show-contact", (req, res) => {
