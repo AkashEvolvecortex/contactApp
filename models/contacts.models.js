@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const contactSchema = new mongoose.Schema({
     first_Name:{
@@ -13,9 +13,11 @@ const contactSchema = new mongoose.Schema({
     },
     phone:{
         type:Number
+    },
+    address:{
+        type:String
     }
 })
 
-const Contact = mongoose.model("Contact", contactSchema);
+export const Contact = mongoose.model("Contact", contactSchema);
 
-module.exports = Contact;
